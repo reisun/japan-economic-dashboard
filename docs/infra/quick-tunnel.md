@@ -2,8 +2,8 @@
 
 ブラウザ → GitHub Pages (静的フロント) → Cloudflare Quick Tunnel → Compose `api:8000`。
 API は Compose の専用ネットワーク内で公開し、共有リバプロへの接続は不要。
-共通起動・URL 更新手順は `../reverse-proxy/README.md` に記載する。
-`python3 ../reverse-proxy/scripts/quick-tunnels.py start japan-economic-dashboard` で起動・設定更新する。
+共通起動・URL 更新手順は `../web-publishing/README.md` に記載する。
+`python3 ../web-publishing/scripts/quick-tunnels.py start japan-economic-dashboard` で起動・設定更新する。
 トンネルの起動時同期は変数更新と同時に workflow の `api_base_url` 入力へ URL を渡し、
 その配信の URL を固定する。
 共通ランチャーが専用 tunnel override を指定するため、古い未追跡の
@@ -41,7 +41,7 @@ Quick Tunnel の一時 URL を CORS の許可オリジンに追加する必要�
 
 ```bash
 # 起動済みトンネルの同期を手動で再試行
-python3 ../reverse-proxy/scripts/quick-tunnels.py sync japan-economic-dashboard
+python3 ../web-publishing/scripts/quick-tunnels.py sync japan-economic-dashboard
 ```
 
-共通イメージの反映・読み取り専用 gh 認証・起動ログの確認方法は、`../reverse-proxy/README.md` を参照する。
+共通イメージの反映・読み取り専用 gh 認証・起動ログの確認方法は、`../web-publishing/README.md` を参照する。
