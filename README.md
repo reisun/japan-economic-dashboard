@@ -115,7 +115,7 @@ GitHub Pages の静的フロントから Cloudflare Quick Tunnel 経由で FastA
 開発時は `VITE_API_BASE_URL` または `http://localhost:8001/api/v1` を利用します。
 
 起動・URL 更新・Pages 再配信は [Quick Tunnel 手順](./docs/infra/quick-tunnel.md) を参照してください。
-共有 reverse-proxy ネットワークは不要です。旧 override を避けた API の単独起動:
+共有リバースプロキシのネットワークは不要です。旧 override を避けた API の単独起動:
 
 ```bash
 docker compose -f docker-compose.yml up -d api
