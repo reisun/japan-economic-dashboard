@@ -109,12 +109,12 @@ curl http://localhost:8001/api/v1/health/data-sources
 
 ## 本番デプロイ構成
 
-GitHub Pages の静的フロントから Cloudflare Quick Tunnel 経由で FastAPI を利用します。
+GitHub Pages の静的フロントから Cloudflare 固定トンネル経由で FastAPI を利用します。
 起動前に `config.json` の `apiBaseUrl` を読み込み、`/api/v1` を含む URL に接続します。
 設定未取得・未設定の場合は画面に設定エラーを表示します。
 開発時は `VITE_API_BASE_URL` または `http://localhost:8001/api/v1` を利用します。
 
-起動・URL 更新・Pages 再配信は [Quick Tunnel 手順](./docs/infra/quick-tunnel.md) を参照してください。
+API は `https://japan-economic-dashboard.reisun.dev/api/v1` に固定し、Pages workflow の既定値として管理します。コンテナ起動時の GitHub 同期は不要です。起動・Pages 再配信は [固定トンネル手順](./docs/infra/quick-tunnel.md) を参照してください。
 共有リバースプロキシのネットワークは不要です。旧 override を避けた API の単独起動:
 
 ```bash
